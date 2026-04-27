@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخريطة الإدراكية: رفع الفعل المضارع</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f3f4f6; }
+        .node-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .node-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .decision-arrow { position: relative; }
+        .decision-arrow::after { content: '↓'; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; color: #9ca3af; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="text-gray-800 p-4 md:p-8">
+
+    <!-- Header Section: Central Node -->
+    <header class="max-w-5xl mx-auto text-center mb-12 relative">
+        <div class="inline-block bg-blue-900 text-white px-8 py-4 rounded-3xl shadow-lg border-4 border-blue-200">
+            <h1 class="text-3xl md:text-4xl font-black mb-2 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-arrow-up-right-dots"></i>
+                الفِعْلُ المُضَارِعُ المَرْفُوع
+            </h1>
+            <p class="text-blue-200 font-medium text-lg mt-2">
+                <i class="fa-solid fa-lock-open mr-1"></i>
+                القاعدة الذهبية (الصفر النحوي): يُرفع إذا تَجَرَّدَ عن النَّاصِب والجَازِم
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-12">
+
+        <!-- Section 1: Algorithmic Decision Tree -->
+        <section class="glass-panel p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-indigo-500 pb-2 mb-6 inline-block">
+                <i class="fa-solid fa-code-branch text-indigo-500 mr-2"></i> 1. خوارزمية اتخاذ القرار النحوي (كيف أحدد علامة الرفع؟)
+            </h2>
+            
+            <div class="flex flex-col items-center space-y-4">
+                <!-- Step 1 -->
+                <div class="bg-indigo-50 border-2 border-indigo-200 px-6 py-3 rounded-xl font-bold text-indigo-800 w-full md:w-2/3 text-center decision-arrow z-10 relative">
+                    هل اتصلت به (ألف الاثنين، واو الجماعة، ياء المخاطبة)؟
+                </div>
+                
+                <div class="flex w-full md:w-2/3 justify-between relative mt-4">
+                    <!-- Yes branch -->
+                    <div class="w-5/12 text-center pt-6 relative border-t-2 border-l-2 border-emerald-300 rounded-tl-xl">
+                        <span class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-white px-2 text-emerald-600 font-bold">نعم</span>
+                        <div class="bg-emerald-100 text-emerald-800 p-3 rounded-lg font-bold shadow border border-emerald-200">
+                            العلامة: ثُبُوت النُّون
+                        </div>
+                    </div>
+                    <!-- No branch -->
+                    <div class="w-5/12 text-center pt-6 relative border-t-2 border-r-2 border-blue-300 rounded-tr-xl">
+                        <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-blue-600 font-bold">لا</span>
+                        <div class="bg-blue-50 text-blue-800 p-3 rounded-lg font-bold decision-arrow border border-blue-200">
+                            هل آخره حرف عِلّة (ا، و، ي)؟
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex w-full md:w-2/3 justify-end relative mt-8">
+                    <div class="flex w-5/12 justify-between relative">
+                         <!-- Yes branch from No -->
+                         <div class="w-[45%] text-center pt-6 relative border-t-2 border-l-2 border-orange-300 rounded-tl-xl">
+                            <span class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-white px-2 text-orange-600 font-bold">نعم</span>
+                            <div class="bg-orange-50 text-orange-800 p-2 rounded-lg font-bold text-sm border border-orange-200">
+                                ما هو الحرف؟ <br>
+                                (ألف) ← مقدرة للتعذر<br>
+                                (و/ي) ← مقدرة للثقل
+                            </div>
+                        </div>
+                        <!-- No branch from No -->
+                        <div class="w-[45%] text-center pt-6 relative border-t-2 border-r-2 border-blue-300 rounded-tr-xl">
+                            <span class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-2 text-blue-600 font-bold">لا</span>
+                            <div class="bg-sky-100 text-sky-800 p-2 rounded-lg font-bold border border-sky-200 shadow">
+                                العلامة: ضَمّة ظاهِرة
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hierarchical Mind Map (The 4 Cases) -->
+        <section>
+            <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-blue-500 pb-2 mb-6 inline-block">
+                <i class="fa-solid fa-layer-group text-blue-500 mr-2"></i> 2. الخريطة الهرمية لحالات الرفع والأمثلة
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Case 1: Dhamma Zahira -->
+                <div class="node-card bg-white rounded-2xl p-6 shadow-md border-t-4 border-sky-400 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-6xl text-sky-500"><i class="fa-solid fa-eye"></i></div>
+                    <div class="text-sky-500 mb-2"><i class="fa-solid fa-eye fa-2x"></i></div>
+                    <h3 class="text-xl font-bold mb-2">الضمة الظاهرة</h3>
+                    <p class="text-sm text-gray-600 mb-4 h-12">إذا كان <strong>صحيح الآخر</strong>، ولم يكن من الأفعال الخمسة.</p>
+                    <div class="bg-sky-50 p-3 rounded-lg border border-sky-100 text-sm">
+                        <ul class="space-y-2 font-medium">
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1"></i> يَدرُسُ المثابرُ بنشاط</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1"></i> يَعمَلُ المخلصُ بأمان</li>
+                            <li><i class="fa-solid fa-check text-sky-400 mr-1"></i> أحتَرِمُ الكبيرَ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Case 2: Dhamma Muqaddara (Ta'adhur) -->
+                <div class="node-card bg-white rounded-2xl p-6 shadow-md border-t-4 border-red-400 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-6xl text-red-500"><i class="fa-solid fa-ban"></i></div>
+                    <div class="text-red-500 mb-2"><i class="fa-solid fa-ban fa-2x"></i></div>
+                    <h3 class="text-xl font-bold mb-2">المقدرة للتعذر</h3>
+                    <p class="text-sm text-gray-600 mb-4 h-12">إذا كان معتلاً <strong>بالألف</strong>. <br><span class="text-xs font-bold text-red-500">(التعذر = مستحيل نطق الحركة)</span></p>
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-100 text-sm">
+                        <ul class="space-y-2 font-medium">
+                            <li><i class="fa-solid fa-check text-red-400 mr-1"></i> يَرعَى الراعي</li>
+                            <li><i class="fa-solid fa-check text-red-400 mr-1"></i> يَسعَى الطالب</li>
+                            <li><i class="fa-solid fa-check text-red-400 mr-1"></i> يَرَى اللهُ</li>
+                            <li><i class="fa-solid fa-check text-red-400 mr-1"></i> تأبَى (من التمارين)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Case 3: Dhamma Muqaddara (Thiql) -->
+                <div class="node-card bg-white rounded-2xl p-6 shadow-md border-t-4 border-orange-400 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-6xl text-orange-500"><i class="fa-solid fa-weight-hanging"></i></div>
+                    <div class="text-orange-500 mb-2"><i class="fa-solid fa-weight-hanging fa-2x"></i></div>
+                    <h3 class="text-xl font-bold mb-2">المقدرة للثقل</h3>
+                    <p class="text-sm text-gray-600 mb-4 h-12">إذا كان معتلاً <strong>بالواو أو الياء</strong>. <br><span class="text-xs font-bold text-orange-500">(الثقل = يمكن النطق لكنه صعب ومكلف للسان)</span></p>
+                    <div class="bg-orange-50 p-3 rounded-lg border border-orange-100 text-sm">
+                        <ul class="space-y-2 font-medium">
+                            <li><i class="fa-solid fa-check text-orange-400 mr-1"></i> يَرمي، يَهدي، يَقضي</li>
+                            <li><i class="fa-solid fa-check text-orange-400 mr-1"></i> تَجري الرياح (تمرين)</li>
+                            <li><i class="fa-solid fa-check text-orange-400 mr-1"></i> يَعلُو (بالواو)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Case 4: Thubut Al-Noon -->
+                <div class="node-card bg-white rounded-2xl p-6 shadow-md border-t-4 border-emerald-500 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-6xl text-emerald-500"><i class="fa-solid fa-hand"></i></div>
+                    <div class="text-emerald-500 mb-2"><i class="fa-solid fa-hand-sparkles fa-2x"></i></div>
+                    <h3 class="text-xl font-bold mb-2">ثُبوت النون</h3>
+                    <p class="text-sm text-gray-600 mb-4 h-12">إذا كان من <strong>الأفعال الخمسة</strong>.</p>
+                    <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100 text-sm overflow-hidden">
+                        <ul class="space-y-1 font-medium text-xs">
+                            <li><span class="font-bold text-emerald-600">ألف الاثنين:</span> يَدرُسان، تَدرُسان</li>
+                            <li><span class="font-bold text-emerald-600">واو الجماعة:</span> يَدرُسون، تَدرُسون (يَنامون، يَتَسابقون)</li>
+                            <li><span class="font-bold text-emerald-600">ياء المخاطبة:</span> تَدرُسين</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Deep Dive into 5 Verbs & Expert Note -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <section class="md:col-span-2 glass-panel p-6 rounded-2xl shadow-sm border border-emerald-100">
+                <h2 class="text-xl font-bold text-emerald-800 mb-4 flex items-center">
+                    <i class="fa-solid fa-microscope mr-2"></i> 3. التفكيك البنيوي للأفعال الخمسة
+                </h2>
+                <div class="flex items-center justify-between bg-white p-4 rounded-xl shadow-inner border border-gray-100">
+                    <div class="text-center w-1/4">
+                        <div class="text-sm text-gray-500 font-bold mb-1">الأساس</div>
+                        <div class="bg-gray-100 rounded p-2 font-bold text-lg">فعل مضارع</div>
+                    </div>
+                    <div class="text-2xl text-gray-400">+</div>
+                    <div class="text-center w-2/4">
+                        <div class="text-sm text-emerald-600 font-bold mb-1">ضمير متصل (في محل رفع فاعل)</div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded p-2 font-bold text-lg">ا ، و ، ي</div>
+                    </div>
+                    <div class="text-2xl text-gray-400">+</div>
+                    <div class="text-center w-1/4">
+                        <div class="text-sm text-blue-600 font-bold mb-1">علامة الرفع</div>
+                        <div class="bg-blue-50 border border-blue-200 rounded p-2 font-bold text-lg text-blue-700">ن</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass-panel p-6 rounded-2xl shadow-sm border border-yellow-200 bg-gradient-to-br from-yellow-50 to-orange-50">
+                <h2 class="text-lg font-bold text-orange-800 mb-3 flex items-center">
+                    <i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i> همسة خبير أكاديمي
+                </h2>
+                <p class="text-sm text-gray-700 leading-relaxed text-justify">
+                    في التمارين ذُكر المثال: <strong>(أنتن تحبْنَ وطنكن)</strong>. 
+                    <br>علمياً ودقيقاً: الفعل هنا اتصل بـ <strong>نون النسوة</strong>، لذا هو <em>مبني على السكون</em> في محل رفع، وليس مرفوعاً بثبوت النون. الأفعال الخمسة تتصل بياء المخاطبة للمفردة المؤنثة (أنتِ تحبّينَ)، وليس نون النسوة.
+                </p>
+            </section>
+        </div>
+
+        <!-- Section 4: Memory Hooks (Hooks تذكّرية ذكية) -->
+        <section class="bg-slate-800 text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+            <i class="fa-solid fa-brain absolute -left-10 -bottom-10 text-9xl opacity-10"></i>
+            <h2 class="text-2xl font-bold mb-6 border-b-2 border-slate-600 pb-2 inline-block">
+                <i class="fa-solid fa-key text-yellow-400 mr-2"></i> 4. مسار الاسترجاع السريع (Memory Hooks)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-700 p-4 rounded-xl border-l-4 border-red-400">
+                    <h4 class="font-bold text-red-300 text-lg mb-1">الألف = مريضة جداً</h4>
+                    <p class="text-sm text-slate-300">تستحيل أن تحمل أي حركة. (تعذر = استحالة).</p>
+                </div>
+                <div class="bg-slate-700 p-4 rounded-xl border-l-4 border-orange-400">
+                    <h4 class="font-bold text-orange-300 text-lg mb-1">الواو والياء = رفع أثقال</h4>
+                    <p class="text-sm text-slate-300">تستطيع حمل الضمة، لكن النطق سيكون ثقيلاً مزعجاً (ثقل).</p>
+                </div>
+                <div class="bg-slate-700 p-4 rounded-xl border-l-4 border-emerald-400">
+                    <h4 class="font-bold text-emerald-300 text-lg mb-1">النون = حارس العائلة</h4>
+                    <p class="text-sm text-slate-300">في الأفعال الخمسة، النون موجودة بثبات ما لم يأتِ أداة نصب/جزم لتطردها.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Mini-Quiz -->
+        <section class="glass-panel p-6 rounded-2xl shadow-sm border border-purple-100 mb-10">
+            <h2 class="text-2xl font-bold text-purple-800 mb-6 flex items-center">
+                <i class="fa-solid fa-stopwatch text-purple-500 mr-2"></i> 5. اختبار الاسترجاع النشط (Active Recall Quiz)
+            </h2>
+            <div class="space-y-4">
+                
+                <!-- Q1 -->
+                <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleAnswer('a1')">
+                        <h3 class="font-bold text-gray-800"><i class="fa-regular fa-circle-question text-purple-500 mr-2"></i> أعرب الكلمة الملونة: "تجري <span class="text-purple-600">الرياحُ</span>"</h3>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <div id="a1" class="hidden mt-4 pt-3 border-t border-gray-100 text-gray-700 text-sm">
+                        <span class="font-bold text-purple-700">تجري:</span> فعل مضارع مرفوع وعلامة رفعه الضمة المقدرة على الياء للثقل.<br>
+                        <span class="font-bold text-purple-700">الرياح:</span> فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره.
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleAnswer('a2')">
+                        <h3 class="font-bold text-gray-800"><i class="fa-regular fa-circle-question text-purple-500 mr-2"></i> ما السبب الجوهري الذي جعل الأفعال (ينامون، يُعجبني، يعلو) مرفوعة أساساً؟</h3>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <div id="a2" class="hidden mt-4 pt-3 border-t border-gray-100 text-gray-700 text-sm">
+                        <span class="font-bold text-emerald-600"><i class="fa-solid fa-check mr-1"></i> الجواب:</span> لتجرّدها عن الناصب والجازم (لم يسبقها أداة نصب أو أداة جزم).
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleAnswer('a3')">
+                        <h3 class="font-bold text-gray-800"><i class="fa-regular fa-circle-question text-purple-500 mr-2"></i> لماذا نقول في "يرعى" للتعذر، وفي "يهدي" للثقل؟ ما الفرق العقلي بينهما؟</h3>
+                        <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                    </div>
+                    <div id="a3" class="hidden mt-4 pt-3 border-t border-gray-100 text-gray-700 text-sm">
+                        لأن "يرعى" تنتهي بألف، ونطق الضمة على الألف <strong>مستحيل فيزيولوجياً</strong> (لذا نتعذر). بينما "يهدي" تنتهي بياء، ويمكن نظرياً قول "يهديُ" لكنه <strong>ثقيل ومزعج لجهاز النطق</strong> (لذا نستثقل).
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if(el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('block');
+            } else {
+                el.classList.remove('block');
+                el.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+
